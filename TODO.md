@@ -1,6 +1,4 @@
 # Capstone TODOs 
-
-
 ## Project Global Scope Tasks
 
 1.  tag and track everything
