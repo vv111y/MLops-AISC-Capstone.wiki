@@ -1,4 +1,4 @@
-See [[TODO|TODO]] page on the right for the main todo list  
+See [[TODO]] page on the right for the main todo list  
 See [[TemplateGuide]] on how to write template sections
 
 # Requirements/Goals From Captsone 
