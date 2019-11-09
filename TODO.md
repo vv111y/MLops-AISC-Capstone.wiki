@@ -26,8 +26,8 @@
 
 ## Github Setup
 
--   [ ] OAuth Token
--   [ ] Contributor Permissions
+- [ ] OAuth Token  
+- [ ] Contributor Permissions  
 
 
 ## Model Repository Setup
