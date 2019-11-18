@@ -24,26 +24,26 @@
 
 ## Github Setup
 
-- [ ] OAuth Token  
-- [ ] Contributor Permissions  
+- [x] OAuth Token  
+- [c] Contributor Permissions  
 
 
 ## Model Repository Setup
 
 -   [ ] proper file tree, including standard file locations
 -   [ ] proper branching
-    -   [ ] protect master branch
-    -   [ ] create dev branch
+    -   [c] protect master branch
+    -   [c] create dev branch
 -   [ ] requirements file
 
 
 ## Pipeline Repository Setup
 
--   [ ] proper file tree, including standard file locations
--   [ ] proper branching
-    -   [ ] protect master branch
-    -   [ ] create dev branch
--   [ ] requirements file
+-   [x] proper file tree, including standard file locations
+-   [x] proper branching
+    -   [c] protect master branch
+    -   [c] create dev branch
+-   [x] requirements file
 
 
 ## Pipeline Repository Work (core of the project)
@@ -109,24 +109,7 @@
 ##### train (Resources section)
 
 -   train stage
-
 -   HP tuning
-
-
-##### docker build  (Resources section)
-
--   [ ] (where does dockerfile go?) managed container
--   custom, make sure it is reproducible, likely version specific
-
-
-##### test (Resources section)
-
--   model selection (from tuning job)
-
--   testing
-
-
-##### create model docker image
 
 
 ### Sagemaker Model  (Resources section)
@@ -134,17 +117,23 @@
 -   (whats needed?)
 
 
-### lambda functions (Resources section)
+### lambda/step functions (Resources section)
 
 -   [ ] where and why?
+
+##### docker build  (Resources section)
+
+-   [ ] (where does dockerfile go?) managed container
+-   custom, make sure it is reproducible, likely version specific
+-   model selection (from tuning job)
+-   testing?
 
 
 ### endpoint deploy stage (Resources section)
 
--   [ ] deploy testing / manual acceptance
--   [ ] blue/green ProductionVariants setup
-    -   in endpoint config
-    -   [ ] howto adjust traffic flow overtime?
+-   [ ] require manual acceptance
+-   [ ] howto adjust traffic flow overtime?
+-   ? blue/green ProductionVariants setup
 
 
 ### monitoring
@@ -153,11 +142,10 @@
     -   [ ] upload ability
     -   [ ] trigger
     -   [ ] rebuild
--   [ ] other telemetry triggers [Willy]
+-   [ ] other telemetry triggers 
 
 
 ## Triggers
-
 
 ### PR to master - staging with manual acceptance
 
@@ -167,4 +155,7 @@
     -   or somehow manually inducing early stage of pipeline
     -   Hossien suggested a develop branch
 
+### new data into data bucket
+
+### telemetry 
 

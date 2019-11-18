@@ -1,0 +1,31 @@
+**** study notes on resource requirements, and orchestrating together [2019-11-06 Wed] + [0/0]
+- tryout cloudformation stack creation [2019-11-04 Mon] https://s3.us-east-2.amazonaws.com/cf-templates-1rs3ixlbjdyhg-us-east-2/2019308oYr-new.templatecupkfnvxah
+
+- [[https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-training-algo-dockerfile.html][How Amazon SageMaker Runs Your Training Image - Amazon SageMaker]]
+  - For model training, Amazon SageMaker runs the container as follows:
+		  docker run image train
+  - use entrypoint method
+  		ENTRYPOINT ["executable", "param1", "param2", ...]
+  - CreatTrainingJob will stop with sigterm
+    - we have 2min from sigterm to sigkill
+    - add model artifact saving code in sigterm handler (optional)
+  - everything in opt/ml for training 
+  - CUDA toolkit, not cuda drivers
+- [[https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-training-signal-success-failure.html][How Amazon SageMaker Signals Algorithm Success and Failure - Amazon SageMaker]]
+  - sys.exit(1) to signal a failure exit, script naturally exits with code 0
+  - TrainingJobStatus returned by DescribeTrainingJob
+- [[https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-training-algo-running-container.html][How Amazon SageMaker Provides Training Information - Amazon SageMaker]]
+  - 
+- [[https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-training-algo-envvariables.html][How Amazon SageMaker Processes Training Output - Amazon SageMaker]]
+  - /opt/ml/output/failure — If training fails, after all algorithm output (for example, logging) completes, your algorithm should write the failure description to this file. In a DescribeTrainingJob response, Amazon SageMaker returns the first 1024 characters from this file as FailureReason.
+  - /opt/ml/model — Your algorithm should write all final model artifacts to this directory.
+    - Amazon SageMaker copies this data as a single object in compressed tar format to the S3 location that you specified in the CreateTrainingJob request.
+    - If multiple containers in a single training job write to this directory they should ensure no file/directory names clash.
+    - Amazon SageMaker aggregates the result in a tar file and uploads to s3.
+- [[https://docs.aws.amazon.com/sagemaker/latest/dg/docker-container-environmental-variables-entrypoint.html][Environmental Variables used by Amazon SageMaker Containers to Define Entry Points - Amazon SageMaker]]
+  - 
+- [[https://docs.aws.amazon.com/sagemaker/latest/dg/docker-container-environmental-variables-user-scripts.html][Environmental Variables used by Amazon SageMaker Containers Important for Running User Scripts - Amazon SageMaker]]
+- [[https://docs.aws.amazon.com/sagemaker/latest/dg/container-information-add.html][Additional Information for Scripts - Amazon SageMaker]]
+- [[https://www.youtube.com/watch?v=-xsel7RFa7A][AWS Innovate | Build an AI-powered Twitter Bot with Python, AWS Lambda & Amazon SageMaker (Ses. 1) - YouTube]] 
+  - randhunt@amazon.com - randall hunter says he's offering free credits
+  - http POST has 5MB limit? this is the input

@@ -1,5 +1,6 @@
 See [[TODO]] page on the right for the main todo list  
-See [[TemplateGuide]] on how to write template sections
+See [[TemplateGuide]] on how to write template sections   
+See [[aws_study_notes]] for study notes
 
 # Requirements/Goals From Captsone 
 
