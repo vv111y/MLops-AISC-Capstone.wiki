@@ -1,0 +1,27 @@
+* Hosseins Sarshar Best Practices 
+1. CI best practices for MLops
+   1) don't work directly on the master branch. leverage branches for new stuff
+   2) build some level of testing at PR and then CI
+      - more flexibility as you can peer review the code before it is merged
+   3) come up with the branching strategy that makes the most sense for your team and org
+      - relevant strategy depends on
+        - size of team
+        - sensitivity/criticality of the project
+        - maturity of the team in writing test plans
+2. Best Practices for Reproducible Research
+   1) Always use Git
+   2) use abstract Estimator classes
+   3) leverage predefined dockers:
+      - if you have many custom packages, it's recommended to create a docker image from your environment and use it as part of environment configuration. In this case, Azure ML only needs to deploy your docker into the compute target and no package installation is required
+   4) set min_node = 0
+      - to create on-demand compute target (spot instances).
+   5) leverage auto scaling
+      - by setting different min and max node count you let the AML C to scale accordingly
+3. Best Practices for Pipelines
+   1) use random names for disposable resources to avoid interference with existing workloads
+   2) delete disposable resources after the piepline is executed. gpus and tpus are expensive
+   3) pick low-priority VMs (spot instances) whenever applicable
+   4) leverage ML Pipeline parameters to reduce the amount of hardocded values in the code
+   5) leveraging Key-Vault to keep your credentials - don't hard code inside code
+   6) ML pipelines are built for machine learning related workflows. If you need generic workflows you can use other types of workflow engines (azure data factory, airflow)
+   7) After publishing the ML pipelines, you cna trigger them from a generic workflow engine as one step of the pipeline
